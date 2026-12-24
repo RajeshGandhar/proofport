@@ -1,7 +1,7 @@
 """Runs every acceptance check in SPEC.md from a clean state.
 
     python verify.py            everything; the large sweep takes most of the time
-    python verify.py --quick    a few minutes; a small sweep, so check 3 is marked PART
+    python verify.py --quick    about 15 minutes; a small sweep, so check 3 is marked PART
 
 Exit code 0 only if every check passes. In a quick run check 3 counts as good if the small
 sweep found no unexplained difference; that is for CI and is not acceptance.

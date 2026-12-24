@@ -49,6 +49,10 @@ branch coverage suite 27, generated cases 30, and thirty chained nights 17.
   Bytes that are not digits are tested apart, because there the new programs refuse on purpose.
 - **Allowed differences are used often in one program.** About a third of the CBACT01C cases need D-3
   (the sign of a zero), because its input is full of zeros with a minus sign.
+- **One unexplained test failure.** In one of two quick runs after the full run, the Python tests in `tests/`
+  (reader, comparison, code measurements) failed once. The check did not keep their output, so the
+  cause is unknown. They then passed 320 times in a row under load and in the next quick run. The check
+  now prints the output if it happens again. The comparison results of that run were not affected.
 - **Interest runs every night**, not monthly as in CardDemo's scheduler files.
 - **No model evaluation.** SPEC.md has none; no API key was set, nothing was spent.
 - Prior art was searched on 24 December 2026. The main idea had been done before; PRIOR-ART.md says so and

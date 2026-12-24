@@ -55,7 +55,7 @@ Everything else:
 | Command | What it does |
 |---|---|
 | `py verify.py` | Every acceptance check from a clean state. Takes half an hour to an hour, most of it the large sweep |
-| `py verify.py --quick` | The same with a small sweep, in a few minutes |
+| `py verify.py --quick` | The same with a small sweep, in about a quarter of an hour |
 | `py -m reader build/legacy/clean/CBACT04C.cbl` | Record layouts, files and control flow of a COBOL program |
 | `node modern/src/cli.ts night FOLDER` | Runs the new nightly job on a folder of files |
 

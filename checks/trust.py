@@ -39,7 +39,10 @@ def run():
         data = {"isolation": {p: f.result() for p, f in isolated.items()},
                 "invalid_amounts": {p: f.result() for p, f in invalid.items()},
                 "oversized_statements": oversized.result(), "unchecked_file_errors": unchecked.result()}
-    tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT, capture_output=True, text=True)
+    tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT,
+                           capture_output=True, text=True)
+    if tests.returncode:
+        print(tests.stderr, flush=True)
     data["reader_tests_pass"] = tests.returncode == 0
     changed = sum(i["changed_when_alone"] + i["changed_by_probes"] for i in data["isolation"].values())
     wrong = sum(len(d["wrong"]) for d in data["invalid_amounts"].values()) + len(data["oversized_statements"]["wrong"])
