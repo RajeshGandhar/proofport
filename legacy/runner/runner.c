@@ -2,8 +2,8 @@
  *
  * usage: runner JOB.spec CASES.bin RESULTS.bin [resume EXITCODE]
  *
- * The spec is written by harness/legacy.py: the program name, then one line per
- * file: DD direction organisation record-length key-module. Between cases the program is
+ * The spec is written by harness/legacy.py: program name, whether it takes a
+ * parameter, whether it carries probes; then one line per file: DD direction organisation record-length key-module. Between cases the program is
  * cancelled, so WORKING-STORAGE starts from its VALUE clauses again. If the
  * program ends the process (abend, runtime error, crash), harness/legacy.py starts the
  * runner again with "resume", which collects the files that case left behind.
@@ -30,7 +30,7 @@ typedef struct {
 static FileSpec files[MAX_FILES];
 static int file_count;
 static char program[16];
-static int takes_parm;
+static int takes_parm, probed;
 
 static void die(const char *what, const char *detail) {
     fprintf(stderr, "runner: %s %s\n", what, detail);
@@ -40,7 +40,7 @@ static void die(const char *what, const char *detail) {
 static void read_spec(const char *path) {
     FILE *f = fopen(path, "r");
     if (!f) die("cannot open", path);
-    if (fscanf(f, "%15s %d", program, &takes_parm) != 2) die("bad spec", path);
+    if (fscanf(f, "%15s %d %d", program, &takes_parm, &probed) != 3) die("bad spec", path);
     while (file_count < MAX_FILES) {
         FileSpec *s = &files[file_count];
         if (fscanf(f, "%15s %3s %3s %d %15s", s->dd, s->direction, s->organisation,
@@ -185,7 +185,7 @@ static void collect(FILE *out, int return_code) {
         if (strcmp(files[i].organisation, "idx") == 0) append_indexed(out, &files[i]);
         else append_file(out, files[i].dd);
     }
-    append_file(out, "COVERAGE");
+    append_file(out, probed ? "COVERAGE" : "NONE");
 }
 
 static int run_program(const char *parm, uint32_t parm_length) {
@@ -198,14 +198,15 @@ static int run_program(const char *parm, uint32_t parm_length) {
     return cob_call(program, takes_parm, args);
 }
 
-static void run_case(FILE *cases, FILE *out) {
-    static char parm[128], fault[128];
+static void run_case(FILE *cases, FILE *out, uint32_t number) {
+    static char parm[128], fault[128], numbered[160];
     uint32_t parm_length = read_u32(cases);
     if (fread(parm, 1, parm_length, cases) != parm_length) die("short", "parm");
     uint32_t fault_length = read_u32(cases);
     if (fread(fault, 1, fault_length, cases) != fault_length) die("short", "fault");
     fault[fault_length] = 0;
-    _putenv_s("PROOFPORT_FAULT", fault_length ? fault : "NONE");
+    snprintf(numbered, sizeof numbered, "%u %s", number, fault);
+    _putenv_s("PROOFPORT_FAULT", fault_length ? numbered : "NONE");
     for (int i = 0; i < file_count; i++) {
         uint32_t state = read_u32(cases), length = read_u32(cases);
         char *data = malloc(length + 1);
@@ -218,7 +219,11 @@ static void run_case(FILE *cases, FILE *out) {
     int return_code = run_program(parm, parm_length);
     cob_cancel(program);
     cob_cancel("CBSTM03B");
-    cob_cancel("PPCOV");
+    if (probed) {
+        char flush[] = "0000";
+        void *args[1] = {flush};
+        cob_call("PPCOV", 1, args);
+    }
     capture_end();
     collect(out, return_code);
 }
@@ -258,7 +263,7 @@ int main(int argc, char **argv) {
         fseek(out, 0, SEEK_END);
         fflush(out);
         if (done == total) break;
-        run_case(cases, out);
+        run_case(cases, out, done);
     }
     fclose(out);
     return 0;

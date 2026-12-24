@@ -1,5 +1,6 @@
 """Builds the original COBOL programs with the pinned GnuCOBOL and runs them on cases."""
-import os, pathlib, re, shutil, struct, subprocess, sys, tempfile
+import hashlib, os, pathlib, re, shutil, struct, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from .jobs import JOBS, MISSING, UNOPENABLE, Result
 
@@ -13,7 +14,24 @@ CRASHED = -1            # return code reported when the process died without an 
 ABEND_CODES = (998, 999)
 
 
-def environment(clock="2024/01/31 23:59:58"):
+def fingerprint():
+    """Hash of everything the compiled programs depend on."""
+    digest = hashlib.sha256()
+    for folder in ("vendor/carddemo", "legacy", "reader", "harness", "toolchain.lock.json"):
+        path = ROOT / folder
+        for file in [path] if path.is_file() else sorted(path.rglob("*")):
+            if file.is_file() and file.suffix in (".cbl", ".CBL", ".cpy", ".CPY", ".c", ".h", ".tmpl", ".json") \
+                    or file.name in ("legacy.py", "jobs.py", "coverage.py", "probes.py", "flow.py", "source.py"):
+                digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+
+def clock_text(year, month, day, hour=0, minute=0, second=0, hundredths=0):
+    """GnuCOBOL freezes its clock below the second only when given nine decimals."""
+    return f"{year:04d}/{month:02d}/{day:02d} {hour:02d}:{minute:02d}:{second:02d}.{hundredths:02d}0000000"
+
+
+def environment(clock="2024/01/31 23:59:58.000000000"):
     env = dict(os.environ)
     if TOOLCHAIN.exists():
         env["PATH"] = f"{TOOLCHAIN / 'bin'}{os.pathsep}{env['PATH']}"
@@ -81,8 +99,8 @@ def _key_module(file):
             .replace("@FIELDS@", "\n".join(fields)).replace("@LENGTH@", str(file.record_length)))
 
 
-def _spec(job):
-    lines = [f"{job.program} {int(job.takes_parm)}"]
+def _spec(job, probed):
+    lines = [f"{job.program} {int(job.takes_parm)} {int(probed)}"]
     lines += [f"{f.dd} {f.direction} {'idx' if f.indexed else 'seq'} {f.record_length} {f.key_module}"
               for f in job.files]
     return "\n".join(lines) + "\n"
@@ -91,8 +109,11 @@ def _spec(job):
 def build(variant="clean", prepare=None):
     """Compile every module into build/legacy/<variant>. `prepare` may rewrite the sources first."""
     out = BUILD / variant
+    stamp, wanted = out / "BUILT", fingerprint()
+    if stamp.exists() and stamp.read_text() == wanted:
+        return
     shutil.rmtree(out, ignore_errors=True)
-    reasons = write_sources(out)
+    write_sources(out)
     if prepare:
         prepare(out)
     modules = [job.source for job in JOBS.values()] + ["CBSTM03B.CBL"]
@@ -104,12 +125,11 @@ def build(variant="clean", prepare=None):
     for stub in (ROOT / "legacy" / "stubs").iterdir():
         commands.append(["cobc", "-m", "-std=ibm", stub, "-o", stub.stem + DLL])
     commands.append(["gcc", "-O2", ROOT / "legacy/runner/runner.c", "-o", "runner" + EXE, "-lcob", "-ldb"])
-    from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda command: _run(command, out), commands))
     for job in JOBS.values():
-        (out / f"{job.program}.spec").write_text(_spec(job))
-    return reasons
+        (out / f"{job.program}.spec").write_text(_spec(job, probed=prepare is not None))
+    stamp.write_text(wanted)
 
 
 def _pack(job, cases):
