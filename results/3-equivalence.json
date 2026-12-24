@@ -1,0 +1,64 @@
+{
+  "cases": 250000,
+  "fewest_per_program": 50000,
+  "programs": {
+    "CBACT01C": {
+      "cases": 50000,
+      "examples": [],
+      "needed_allowed_difference": {
+        "D-3": 17283,
+        "D-4": 15527
+      },
+      "return_codes": {
+        "0": 49838,
+        "999": 162
+      },
+      "unexplained": 0
+    },
+    "CBACT04C": {
+      "cases": 50000,
+      "examples": [],
+      "needed_allowed_difference": {},
+      "return_codes": {
+        "0": 49162,
+        "999": 838
+      },
+      "unexplained": 0
+    },
+    "CBSTM03A": {
+      "cases": 50000,
+      "examples": [],
+      "needed_allowed_difference": {},
+      "return_codes": {
+        "0": 49341,
+        "998": 659
+      },
+      "unexplained": 0
+    },
+    "CBTRN02C": {
+      "cases": 50000,
+      "examples": [],
+      "needed_allowed_difference": {},
+      "return_codes": {
+        "0": 9815,
+        "4": 39638,
+        "999": 547
+      },
+      "unexplained": 0
+    },
+    "CBTRN03C": {
+      "cases": 50000,
+      "examples": [],
+      "needed_allowed_difference": {
+        "D-3": 2838
+      },
+      "return_codes": {
+        "0": 49416,
+        "999": 584
+      },
+      "unexplained": 0
+    }
+  },
+  "seed": "acceptance",
+  "unexplained": 0
+}

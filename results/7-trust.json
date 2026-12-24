@@ -1,0 +1,145 @@
+{
+  "invalid_amounts": {
+    "CBACT01C": {
+      "cases": 200,
+      "identical": 0,
+      "refused": 200,
+      "wrong": []
+    },
+    "CBACT04C": {
+      "cases": 200,
+      "identical": 123,
+      "refused": 77,
+      "wrong": []
+    },
+    "CBSTM03A": {
+      "cases": 200,
+      "identical": 9,
+      "refused": 191,
+      "wrong": []
+    },
+    "CBTRN02C": {
+      "cases": 200,
+      "identical": 118,
+      "refused": 82,
+      "wrong": []
+    },
+    "CBTRN03C": {
+      "cases": 200,
+      "identical": 14,
+      "refused": 186,
+      "wrong": []
+    }
+  },
+  "isolation": {
+    "CBACT01C": {
+      "cases": 60,
+      "changed_by_probes": 0,
+      "changed_when_alone": 0
+    },
+    "CBACT04C": {
+      "cases": 60,
+      "changed_by_probes": 0,
+      "changed_when_alone": 0
+    },
+    "CBSTM03A": {
+      "cases": 60,
+      "changed_by_probes": 0,
+      "changed_when_alone": 0
+    },
+    "CBTRN02C": {
+      "cases": 60,
+      "changed_by_probes": 0,
+      "changed_when_alone": 0
+    },
+    "CBTRN03C": {
+      "cases": 60,
+      "changed_by_probes": 0,
+      "changed_when_alone": 0
+    }
+  },
+  "oversized_statements": {
+    "cases": 100,
+    "original_codes_over_capacity": {
+      "-1": 30,
+      "0": 34
+    },
+    "over_capacity": 64,
+    "wrong": []
+  },
+  "reader_tests_pass": true,
+  "unchecked_file_errors": [
+    {
+      "new_code": 999,
+      "old_code": 4,
+      "operation": "READ XREFFILE",
+      "program": "CBTRN02C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 4,
+      "operation": "READ ACCTFILE",
+      "program": "CBTRN02C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 4,
+      "operation": "REWRITE ACCTFILE",
+      "program": "CBTRN02C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "READ CARDXREF",
+      "program": "CBTRN03C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "READ TRANTYPE",
+      "program": "CBTRN03C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "READ TRANCATG",
+      "program": "CBTRN03C"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "OPEN STMTFILE",
+      "program": "CBSTM03A"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "OPEN HTMLFILE",
+      "program": "CBSTM03A"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "WRITE STMTFILE",
+      "program": "CBSTM03A"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "WRITE HTMLFILE",
+      "program": "CBSTM03A"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "CLOSE STMTFILE",
+      "program": "CBSTM03A"
+    },
+    {
+      "new_code": 999,
+      "old_code": 0,
+      "operation": "CLOSE HTMLFILE",
+      "program": "CBSTM03A"
+    }
+  ]
+}

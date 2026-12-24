@@ -17,7 +17,7 @@ evidence separately. The full table is in [EVIDENCE.md](EVIDENCE.md).
 <!-- lessons -->
 - **Every branch covered is not enough.** The 83 cases that reach every reachable branch still miss 3 mistakes, such as a limit that is off by one cent.
 - **Generated cases were the strongest evidence:** 30 of 30. The best hidden mistake needed 356 cases.
-- **Thirty chained nights caught only 17**, fewer than one day of sample data (18), because the accounts that would show the others had expired. But the nights found the one real defect that ten thousand generated cases had missed while the new code was being written: a record added by one program was read in the wrong order by the next.
+- **Thirty chained nights caught only 17**, fewer than one day of sample data (18), because the accounts that would show the others had expired. But the nights found a real defect in the new code that single-program cases cannot show: a record added by one program was read in the wrong order by the next.
 <!-- end -->
 
 <!-- numbers -->
@@ -54,7 +54,7 @@ Everything else:
 
 | Command | What it does |
 |---|---|
-| `py verify.py` | Every acceptance check from a clean state. Takes about an hour, most of it the large sweep |
+| `py verify.py` | Every acceptance check from a clean state. Takes half an hour to an hour, most of it the large sweep |
 | `py verify.py --quick` | The same with a small sweep, in a few minutes |
 | `py -m reader build/legacy/clean/CBACT04C.cbl` | Record layouts, files and control flow of a COBOL program |
 | `node modern/src/cli.ts night FOLDER` | Runs the new nightly job on a folder of files |

@@ -1,0 +1,31 @@
+{
+  "difference_count": 0,
+  "differences": [],
+  "differences_on_shipped_data": 0,
+  "final_files_compared": [
+    "accounts",
+    "bycard",
+    "cardlinks",
+    "categories",
+    "categorybalances",
+    "combined",
+    "customers",
+    "daily",
+    "daterange",
+    "forreport",
+    "interest",
+    "posted",
+    "rates",
+    "rejects",
+    "types"
+  ],
+  "first": "2024-02-10",
+  "last": "2024-03-10",
+  "needed_allowed_difference": {
+    "CBTRN03C D-3": 30
+  },
+  "nights": 30,
+  "posted": 1991,
+  "program_runs": 150,
+  "rejected": 1377
+}

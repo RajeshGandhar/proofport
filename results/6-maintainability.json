@@ -1,0 +1,41 @@
+{
+  "files": 18,
+  "functions": 172,
+  "guide_lines": 41,
+  "longest": [
+    {
+      "file": "jobs/postTransactions.ts",
+      "line": 60,
+      "lines": 34,
+      "name": "openFiles"
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "line": 34,
+      "lines": 31,
+      "name": "openFiles"
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "line": 74,
+      "lines": 30,
+      "name": "printReport"
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "line": 26,
+      "lines": 29,
+      "name": "calculateInterest"
+    },
+    {
+      "file": "jobs/statementHtml.ts",
+      "line": 16,
+      "lines": 28,
+      "name": "startOfStatement"
+    }
+  ],
+  "sharedState": [],
+  "type_errors": 0,
+  "unit_tests_ok": true,
+  "unit_tests_passed": 15
+}

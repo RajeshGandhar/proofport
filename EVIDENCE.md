@@ -3,7 +3,14 @@
 Written by `verify.py` from `results/`; do not edit. The prose parts come from `evidence/`.
 
 | Check | What | Result | Measured |
-|--:|--:|--:|--:|
+|---|---|---|---|
+| 1 | Four or more programs compile and run under pinned GnuCOBOL | PASS | 5 programs compiled and ran under cobc (GnuCOBOL) 3.2.0 |
+| 2 | Inputs reach 90% of branches, or unreached ones are listed | PASS | 401 of 413 branches (97.1%), lowest program 90.9%; 12 unreached, 0 without a reason; 0 suite cases differ |
+| 3 | No unexplained difference in 50,000 cases per program | PASS | 0 unexplained differences in 50,000 cases for each of 5 programs |
+| 4 | The 30-day chained run ends with identical files | PASS | 0 differences in 30 nights (2024-02-10 to 2024-03-10), 1,991 transactions posted, 1,377 rejected |
+| 5 | 30 planted mistakes, 95% or more caught | PASS | 30 of 30 caught (100.0%); by evidence: shipped 18, suite 27, random 30, nights 17 |
+| 6 | Small functions, no global mutable state, one-page guide | PASS | longest of 172 functions is 34 lines; 0 pieces of global mutable state; guide 41 lines; 15 unit tests pass |
+| + | The evidence itself can be trusted (extra, not in SPEC.md) | PASS | 0 of 300 cases change in a fresh process or with probes; 0 of 1100 refusal cases handled wrongly; 0 of 12 ignored file errors still ignored; reader tests pass |
 
 ## Allowed differences
 
@@ -40,7 +47,7 @@ Every outcome that is not reached, by line in the compiled source:
 |---|--:|---|---|---|
 | CBACT01C | 148 | `IF END-OF-FILE = 'N' PERFORM 1000-ACCTFILE-GE` | false | The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false. |
 | CBACT04C | 189 | `IF END-OF-FILE = 'N' PERFORM 1000-TCATBALF-GE` | false | The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false. |
-| CBSTM03A | 271 | `EVALUATE WS-FL-DD WHEN 'TRNXFILE' ALTER 8100-` | WHEN OTHER | WS-FL-DD only ever holds the four names that have a branch. |
+| CBSTM03A | 271 | `EVALUATE WS-FL-DD WHEN 'TRNXFILE' ALTER 8100-` | WHEN OTHER | WS-FL-DD only ever holds the five names that have a branch. |
 | CBSTM03A | 291 | `IF END-OF-FILE = 'N' PERFORM 1000-XREFFILE-GE` | false | The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false. |
 | CBSTM03B | 118 | `EVALUATE LK-M03B-DD WHEN 'TRNXFILE' PERFORM 1` | WHEN OTHER | CBSTM03A only passes the four names that have a branch. |
 | CBSTM03B | 146 | `IF M03B-CLOSE CLOSE TRNX-FILE GO TO 1900-EXIT` | false | CBSTM03A asks each file only for operations that file handles, and close is the last one tested, so the test for close is never false. |

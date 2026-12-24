@@ -1,0 +1,13 @@
+{
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "download_megabytes": 110,
+  "pinned_packages": 29,
+  "ran": 5,
+  "return_codes_on_shipped_data": {
+    "CBACT01C": 0,
+    "CBACT04C": 0,
+    "CBSTM03A": 0,
+    "CBTRN02C": 4,
+    "CBTRN03C": 0
+  }
+}

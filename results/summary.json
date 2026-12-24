@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "check": "1",
+      "measured": "5 programs compiled and ran under cobc (GnuCOBOL) 3.2.0",
+      "passed": true,
+      "title": "Four or more programs compile and run under pinned GnuCOBOL"
+    },
+    {
+      "check": "2",
+      "measured": "401 of 413 branches (97.1%), lowest program 90.9%; 12 unreached, 0 without a reason; 0 suite cases differ",
+      "passed": true,
+      "title": "Inputs reach 90% of branches, or unreached ones are listed"
+    },
+    {
+      "check": "3",
+      "measured": "0 unexplained differences in 50,000 cases for each of 5 programs",
+      "passed": true,
+      "title": "No unexplained difference in 50,000 cases per program"
+    },
+    {
+      "check": "4",
+      "measured": "0 differences in 30 nights (2024-02-10 to 2024-03-10), 1,991 transactions posted, 1,377 rejected",
+      "passed": true,
+      "title": "The 30-day chained run ends with identical files"
+    },
+    {
+      "check": "5",
+      "measured": "30 of 30 caught (100.0%); by evidence: shipped 18, suite 27, random 30, nights 17",
+      "passed": true,
+      "title": "30 planted mistakes, 95% or more caught"
+    },
+    {
+      "check": "6",
+      "measured": "longest of 172 functions is 34 lines; 0 pieces of global mutable state; guide 41 lines; 15 unit tests pass",
+      "passed": true,
+      "title": "Small functions, no global mutable state, one-page guide"
+    },
+    {
+      "check": "+",
+      "measured": "0 of 300 cases change in a fresh process or with probes; 0 of 1100 refusal cases handled wrongly; 0 of 12 ignored file errors still ignored; reader tests pass",
+      "passed": true,
+      "title": "The evidence itself can be trusted (extra, not in SPEC.md)"
+    }
+  ],
+  "quick": false
+}

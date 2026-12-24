@@ -1,0 +1,157 @@
+{
+  "branches": 413,
+  "different_from_original": 0,
+  "lowest_percent": 90.9,
+  "percent": 97.1,
+  "programs": {
+    "CBACT01C": {
+      "branches": 46,
+      "cases_in_suite": 11,
+      "cases_tried": 744,
+      "different_from_original": 0,
+      "reached": 45,
+      "unreached": [
+        {
+          "decision": "IF END-OF-FILE = 'N' PERFORM 1000-ACCTFILE-GET-NEXT IF END-OF-FILE = 'N' DISPLAY",
+          "line": 148,
+          "outcome": "false",
+          "paragraph": "(entry)",
+          "program": "CBACT01C",
+          "reason": "The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false."
+        }
+      ],
+      "with_file_error": 6
+    },
+    "CBACT04C": {
+      "branches": 94,
+      "cases_in_suite": 18,
+      "cases_tried": 856,
+      "different_from_original": 0,
+      "reached": 93,
+      "unreached": [
+        {
+          "decision": "IF END-OF-FILE = 'N' PERFORM 1000-TCATBALF-GET-NEXT IF END-OF-FILE = 'N' ADD 1",
+          "line": 189,
+          "outcome": "false",
+          "paragraph": "(entry)",
+          "program": "CBACT04C",
+          "reason": "The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false."
+        }
+      ],
+      "with_file_error": 10
+    },
+    "CBSTM03A": {
+      "branches": 77,
+      "cases_in_suite": 14,
+      "cases_tried": 792,
+      "different_from_original": 0,
+      "reached": 70,
+      "unreached": [
+        {
+          "decision": "EVALUATE WS-FL-DD WHEN 'TRNXFILE' ALTER 8100-FILE-OPEN TO PROCEED TO 8100-TRNXFI",
+          "line": 271,
+          "outcome": "WHEN OTHER",
+          "paragraph": "0000-START",
+          "program": "CBSTM03A",
+          "reason": "WS-FL-DD only ever holds the five names that have a branch."
+        },
+        {
+          "decision": "IF END-OF-FILE = 'N' PERFORM 1000-XREFFILE-GET-NEXT IF END-OF-FILE = 'N' PERFORM",
+          "line": 291,
+          "outcome": "false",
+          "paragraph": "1000-MAINLINE",
+          "program": "CBSTM03A",
+          "reason": "The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false."
+        },
+        {
+          "decision": "EVALUATE LK-M03B-DD WHEN 'TRNXFILE' PERFORM 1000-TRNXFILE-PROC THRU 1999-EXIT WH",
+          "line": 118,
+          "outcome": "WHEN OTHER",
+          "paragraph": "0000-START",
+          "program": "CBSTM03B",
+          "reason": "CBSTM03A only passes the four names that have a branch."
+        },
+        {
+          "decision": "IF M03B-CLOSE CLOSE TRNX-FILE GO TO 1900-EXIT",
+          "line": 146,
+          "outcome": "false",
+          "paragraph": "1000-TRNXFILE-PROC",
+          "program": "CBSTM03B",
+          "reason": "CBSTM03A asks each file only for operations that file handles, and close is the last one tested, so the test for close is never false."
+        },
+        {
+          "decision": "IF M03B-CLOSE CLOSE XREF-FILE GO TO 2900-EXIT",
+          "line": 170,
+          "outcome": "false",
+          "paragraph": "2000-XREFFILE-PROC",
+          "program": "CBSTM03B",
+          "reason": "CBSTM03A asks each file only for operations that file handles, and close is the last one tested, so the test for close is never false."
+        },
+        {
+          "decision": "IF M03B-CLOSE CLOSE CUST-FILE GO TO 3900-EXIT",
+          "line": 195,
+          "outcome": "false",
+          "paragraph": "3000-CUSTFILE-PROC",
+          "program": "CBSTM03B",
+          "reason": "CBSTM03A asks each file only for operations that file handles, and close is the last one tested, so the test for close is never false."
+        },
+        {
+          "decision": "IF M03B-CLOSE CLOSE ACCT-FILE GO TO 4900-EXIT",
+          "line": 220,
+          "outcome": "false",
+          "paragraph": "4000-ACCTFILE-PROC",
+          "program": "CBSTM03B",
+          "reason": "CBSTM03A asks each file only for operations that file handles, and close is the last one tested, so the test for close is never false."
+        }
+      ],
+      "with_file_error": 7
+    },
+    "CBTRN02C": {
+      "branches": 106,
+      "cases_in_suite": 20,
+      "cases_tried": 888,
+      "different_from_original": 0,
+      "reached": 104,
+      "unreached": [
+        {
+          "decision": "IF END-OF-FILE = 'N' PERFORM 1000-DALYTRAN-GET-NEXT IF END-OF-FILE = 'N' ADD 1",
+          "line": 203,
+          "outcome": "false",
+          "paragraph": "(entry)",
+          "program": "CBTRN02C",
+          "reason": "The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false."
+        },
+        {
+          "decision": "REWRITE FD-ACCTFILE-REC FROM ACCOUNT-RECORD INVALID KEY",
+          "line": 554,
+          "outcome": "invalid key",
+          "paragraph": "2800-UPDATE-ACCOUNT-REC",
+          "program": "CBTRN02C",
+          "reason": "The same key was read a moment earlier and nothing deletes accounts."
+        }
+      ],
+      "with_file_error": 12
+    },
+    "CBTRN03C": {
+      "branches": 90,
+      "cases_in_suite": 20,
+      "cases_tried": 840,
+      "different_from_original": 0,
+      "reached": 89,
+      "unreached": [
+        {
+          "decision": "IF END-OF-FILE = 'N' PERFORM 1000-TRANFILE-GET-NEXT IF TRAN-PROC-TS ( 1 : 10",
+          "line": 171,
+          "outcome": "false",
+          "paragraph": "(entry)",
+          "program": "CBTRN03C",
+          "reason": "The loop around it already ends when END-OF-FILE is 'Y', so this inner test is never false."
+        }
+      ],
+      "with_file_error": 9
+    }
+  },
+  "reached": 401,
+  "suite_cases": 83,
+  "unreached_without_reason": 0
+}

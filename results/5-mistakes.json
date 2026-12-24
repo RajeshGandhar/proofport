@@ -1,0 +1,314 @@
+{
+  "caught": 30,
+  "caught_by": {
+    "nights": 17,
+    "random": 30,
+    "shipped": 18,
+    "suite": 27
+  },
+  "missed": [],
+  "mistakes": [
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "A transaction that lands exactly on the limit is rejected",
+      "nights": false,
+      "number": 1,
+      "random": true,
+      "random_cases_needed": 81,
+      "shipped": false,
+      "suite": false
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "A transaction on the expiry date is rejected",
+      "nights": false,
+      "number": 2,
+      "random": true,
+      "random_cases_needed": 3,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "The first reject reason wins instead of the last",
+      "nights": true,
+      "number": 3,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "The limit check no longer wraps at 11 digits",
+      "nights": false,
+      "number": 4,
+      "random": true,
+      "random_cases_needed": 74,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "Refunds are subtracted from the cycle debit instead of added",
+      "nights": true,
+      "number": 5,
+      "random": true,
+      "random_cases_needed": 6,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "Expiry is checked against the processing date",
+      "nights": true,
+      "number": 6,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "A new category total gets blank unused bytes",
+      "nights": true,
+      "number": 7,
+      "random": true,
+      "random_cases_needed": 5,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "The job ends with code 0 although transactions were rejected",
+      "nights": true,
+      "number": 8,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "The transaction is written before the balances change",
+      "nights": false,
+      "number": 9,
+      "random": true,
+      "random_cases_needed": 246,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/postTransactions.ts",
+      "mistake": "The limit check uses the balance owed instead of the cycle activity",
+      "nights": true,
+      "number": 10,
+      "random": true,
+      "random_cases_needed": 6,
+      "shipped": true,
+      "suite": false
+    },
+    {
+      "file": "lib/money.ts",
+      "mistake": "Interest is rounded to the nearest cent instead of cut",
+      "nights": true,
+      "number": 11,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "lib/money.ts",
+      "mistake": "The balance is divided by 12 before the rate is applied",
+      "nights": true,
+      "number": 12,
+      "random": true,
+      "random_cases_needed": 4,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "mistake": "The last account is settled too (the old defect is quietly fixed)",
+      "nights": false,
+      "number": 13,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "mistake": "A group without its own rate gets no interest instead of the default rate",
+      "nights": true,
+      "number": 14,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "mistake": "The cycle debit is not reset with the new cycle",
+      "nights": true,
+      "number": 15,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "mistake": "Transaction numbers restart for every account",
+      "nights": true,
+      "number": 16,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/calculateInterest.ts",
+      "mistake": "A rate of zero still writes a transaction of zero",
+      "nights": true,
+      "number": 17,
+      "random": true,
+      "random_cases_needed": 6,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/createStatements.ts",
+      "mistake": "Names are trimmed instead of cut at the first space",
+      "nights": true,
+      "number": 18,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/createStatements.ts",
+      "mistake": "The per-card limit is off by one",
+      "nights": false,
+      "number": 19,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/statementHtml.ts",
+      "mistake": "HTML values are no longer cut at an asterisk",
+      "nights": false,
+      "number": 20,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/statementHtml.ts",
+      "mistake": "The HTML name keeps all 75 characters instead of 50",
+      "nights": false,
+      "number": 21,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/createStatements.ts",
+      "mistake": "A day without transactions prints empty statements instead of stopping",
+      "nights": false,
+      "number": 22,
+      "random": true,
+      "random_cases_needed": 356,
+      "shipped": false,
+      "suite": true
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "mistake": "The last amount is counted once in the report totals (the old defect is quietly fixed)",
+      "nights": false,
+      "number": 23,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "mistake": "A transaction outside the range is skipped instead of ending the report",
+      "nights": false,
+      "number": 24,
+      "random": true,
+      "random_cases_needed": 11,
+      "shipped": false,
+      "suite": false
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "mistake": "A report page is one line longer",
+      "nights": true,
+      "number": 25,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/transactionReport.ts",
+      "mistake": "The last day of the range is left out",
+      "nights": true,
+      "number": 26,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "lib/amountCodec.ts",
+      "mistake": "Packed amounts carry the unsigned sign code F instead of C",
+      "nights": true,
+      "number": 27,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "jobs/extractAccounts.ts",
+      "mistake": "The extract writes the real cycle debit (the old defect is quietly fixed)",
+      "nights": false,
+      "number": 28,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "lib/amountCodec.ts",
+      "mistake": "Negative amounts ending in 0 lose their sign",
+      "nights": true,
+      "number": 29,
+      "random": true,
+      "random_cases_needed": 1,
+      "shipped": true,
+      "suite": true
+    },
+    {
+      "file": "lib/money.ts",
+      "mistake": "An amount that overflows is held at the maximum instead of losing its top digits",
+      "nights": false,
+      "number": 30,
+      "random": true,
+      "random_cases_needed": 2,
+      "shipped": false,
+      "suite": true
+    }
+  ],
+  "planted": 30,
+  "random_cases_per_program": 5000
+}
