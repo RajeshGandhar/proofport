@@ -1,5 +1,6 @@
 /* Fault hook. PROOFPORT_FAULT is "NONE" or "<case> <verb> <dd> <occurrence> <status>":
- * the file statement itself runs normally, then its status is replaced. */
+ * the file statement itself runs normally, then its status is replaced. Only a statement
+ * that succeeded can be turned into a failure: a real error would not also report "not found". */
 #include <libcob.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,6 +19,6 @@ int PPFAULT(const char *label, char *status) {
     snprintf(expected, sizeof expected, "%s %s", verb, dd);
     size_t n = strlen(expected);
     if (strncmp(label, expected, n) != 0 || label[n] != ' ') return 0;
-    if (++seen == occurrence) memcpy(status, code, 2);
+    if (++seen == occurrence && memcmp(status, "00", 2) == 0) memcpy(status, code, 2);
     return 0;
 }

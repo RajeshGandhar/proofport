@@ -170,6 +170,7 @@ def run(job, cases, clock, variant="clean"):
     home = BUILD / variant
     env = environment(clock)
     env["COB_LIBRARY_PATH"] = str(home)
+    env["COB_PHYSICAL_CANCEL"] = "true"      # reload the program, or file record areas leak between cases
     with tempfile.TemporaryDirectory(prefix="proofport-", ignore_cleanup_errors=True) as scratch:
         cases_path, results_path = pathlib.Path(scratch, "cases"), pathlib.Path(scratch, "results")
         cases_path.write_bytes(_pack(job, cases))
