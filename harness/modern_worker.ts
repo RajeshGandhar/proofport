@@ -29,14 +29,14 @@ let at = 0;
 const number = () => { at += 4; return input.readUInt32LE(at - 4); };
 const bytes = (length: number) => { at += length; return input.toString('latin1', at - length, at); };
 
-/** Lets an operation finish, then reports the wanted status for its nth occurrence, if it had succeeded. */
+/** Lets an operation finish, then reports the wanted status for its nth success. */
 function withFault(store: any, fault: string) {
   const [verb, dd, occurrence, status] = fault.split(' ');
   let seen = 0;
   const after = <T>(operation: string, name: string, result: T): T => {
-    const wanted = operation === verb && name === dd && (seen += 1) === Number(occurrence);
     const succeeded = operation !== 'READ' || result !== undefined;
-    if (wanted && succeeded) throw new FileError(name, status);
+    const wanted = operation === verb && name === dd && succeeded && (seen += 1) === Number(occurrence);
+    if (wanted) throw new FileError(name, status);
     return result;
   };
   return {

@@ -34,8 +34,8 @@ NEGATIVE_ZERO = {
 }
 
 
-# Allowed difference D-4: GnuCOBOL adds a sign to an unsigned amount in the INPUT field when
-# it is merely read, and CBACT01C prints that record afterwards.
+# Allowed difference D-4: DISPLAY in GnuCOBOL adds a sign to the unsigned amount it prints
+# (findings/gnucobol.md), and CBACT01C prints the whole record afterwards.
 SIGN_ADDED = {(bytes([letter]), str(digit).encode()): (rb"[0-9]{11}$", rb"")
               for digit, letter in enumerate(b"{ABCDEFGHI")}
 
@@ -52,12 +52,17 @@ def explained(old, new, allowed):
 
 
 def compare(program, old, new):
-    """(unexplained differences, whether an allowed difference was needed)."""
-    found = differences(old, new)
+    """(unexplained differences, names of the allowed differences that were needed)."""
     pairs = {"job log": (old.sysout, new.sysout), **{n: (c, new.files[n]) for n, c in old.files.items()}}
-    unexplained = []
-    for what, detail in found:
-        allowed = {**NEGATIVE_ZERO, **SIGN_ADDED} if (program, what) == ("CBACT01C", "job log") else NEGATIVE_ZERO
-        if what == "return code" or not explained(*pairs[what], allowed):
+    unexplained, used = [], set()
+    for what, detail in differences(old, new):
+        logs_input = (program, what) == ("CBACT01C", "job log")
+        if what == "return code":
             unexplained.append((what, detail))
-    return unexplained, len(found) > len(unexplained)
+        elif explained(*pairs[what], NEGATIVE_ZERO):
+            used.add("D-3")
+        elif logs_input and explained(*pairs[what], {**NEGATIVE_ZERO, **SIGN_ADDED}):
+            used.add("D-4")
+        else:
+            unexplained.append((what, detail))
+    return unexplained, used

@@ -33,3 +33,16 @@
     masked.
 11. **Disk flushing is switched off** in the scratch runner. It changes durability after a
     power cut, not file content, and it dominated the run time.
+12. **Refusals and allowed differences are few and numbered** D-1 to D-5 in `EVIDENCE.md`. The
+    comparison itself only lets two of them through, both about the sign byte of an amount.
+13. **Rare failures are rare in the large sweep.** A case that ends the COBOL process costs a
+    process start. Missing files and records appear in well under one case in a hundred there, and
+    ten times as often in the coverage suite, which also injects file errors.
+14. **Each night-run side has its own sort step.** The COBOL side sorts in Python, the new side in
+    `modern/src/nightly.ts`. One shared sort would hide a wrong one.
+15. **Interest runs every night in the 30-day run.** The brief asks for one nightly job. CardDemo's
+    scheduler files run interest monthly.
+16. **CI runs `verify.py --quick`.** It compares 5,000 cases per program and says plainly that check
+    3 was not run in full. Only the full run can pass check 3.
+17. **Mistakes are planted by text replacement in a copy of the source**, and planting fails if the
+    text is not found exactly once. A mistake that silently changes nothing would count as missed.

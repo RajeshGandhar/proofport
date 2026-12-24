@@ -4,7 +4,7 @@ Every package named in toolchain.lock.json is downloaded in parallel ranges,
 checked against its SHA-256, and unpacked with the tar that ships with Windows.
 """
 import concurrent.futures as cf
-import hashlib, itertools, json, pathlib, subprocess, sys, time, urllib.parse, urllib.request
+import hashlib, itertools, json, pathlib, shutil, subprocess, sys, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = ROOT / ".toolchain"
@@ -55,7 +55,9 @@ def download(lock):
 
 def main():
     if sys.platform != "win32":
-        sys.exit("On Linux or macOS use docker/Dockerfile or a system GnuCOBOL 3.2; see README.md")
+        if shutil.which("cobc"):
+            return
+        sys.exit("On Linux use docker/Dockerfile or a system GnuCOBOL 3.2; see README.md")
     CACHE.mkdir(parents=True, exist_ok=True)
     lock = json.loads((ROOT / "toolchain.lock.json").read_text())
     download(lock)

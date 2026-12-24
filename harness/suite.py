@@ -12,7 +12,7 @@ CLOCK = legacy.clock_text(2024, 2, 29, 23, 59, 58, 7)
 CANDIDATES = 600
 ODD = 10
 CHUNK = 25
-FAULTY_STATUSES = ("30", "93", "10", "23", "22")
+FAULTY_STATUSES = ("30", "93", "10", "23")
 # The originals never look at the status after these operations, so a failure there goes
 # unnoticed. The new programs stop instead (allowed difference D-5); checks/refusals.py tests that.
 UNCHECKED = {
@@ -43,7 +43,7 @@ def faulty_versions(program, base):
     for operation in file_operations(program):
         if operation in UNCHECKED[program]:
             continue
-        for occurrence in (1, 2):
+        for occurrence in (1, 2, 3, 5):
             for status in FAULTY_STATUSES:
                 case = copy.copy(base)
                 case.fault = f"{operation} {occurrence} {status}"

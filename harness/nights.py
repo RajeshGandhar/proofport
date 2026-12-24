@@ -1,6 +1,7 @@
 """The thirty-night run: both systems start from the shipped CardDemo master files and each
 carries its own files forward from night to night. Nothing is copied between the two."""
 import datetime, json, pathlib, random, subprocess, tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from . import legacy, modern
@@ -37,15 +38,25 @@ def master_files():
             "categories": pack(reference("trancatg.txt", 60), 6)}
 
 
+HIGHEST_GOOD_CODE = 4
+
+
+def kinds_with_a_rate():
+    """Interest stops at a transaction type that has no default rate, so nights use the others."""
+    rated = {r[10:16] for r in reference("discgrp.txt", 50) if r.startswith("DEFAULT")}
+    return [kind for kind in TYPES if "".join(kind) in rated]
+
+
 def night_inputs(number, day):
     """At most six transactions per card per night, so a statement never exceeds ten lines."""
+    rated = kinds_with_a_rate()
     rng = random.Random(f"night/{number}")
     records = []
     for link in reference("cardxref.txt", 50):
-        kinds = [TYPES[int(link[25:36]) % len(TYPES)], ("01", "0001"), ("02", "0001")]
+        kinds = [rated[int(link[25:36]) % len(rated)], ("01", "0001"), ("02", "0001")]
         for _ in range(rng.choice([0, 1, 1, 2, 3, 6])):
             type, category = rng.choice(kinds)
-            amount = rng.choice([rng.randint(1, 30_000), rng.randint(1, 900_000), -rng.randint(1, 60_000)])
+            amount = rng.choice([rng.randint(1, 30_000), rng.randint(1, 30_000), rng.randint(1, 900_000), -rng.randint(1, 60_000)])
             made = day - datetime.timedelta(days=rng.choice([0, 0, 1]))
             records.append((link[:16], amount, type, category, made))
     for _ in range(3):
@@ -105,6 +116,9 @@ def run_legacy(nights):
             for program in ("CBTRN02C", "CBACT04C"):
                 results[program] = _step(program, files, day)
                 files.update({USES[program][dd]: content for dd, content in results[program].files.items()})
+                if results[program].return_code not in (0, HIGHEST_GOOD_CODE):
+                    raise RuntimeError(f"night {day}: {program} ended with {results[program].return_code}; "
+                                       "the generated input should not cause that")
             _arrange_for_printing(files, day)
             # These three only read the shared files, so the next night need not wait for them.
             printing = {p: pool.submit(_step, p, dict(files), day) for p in ("CBSTM03A", "CBTRN03C", "CBACT01C")}
@@ -151,14 +165,14 @@ def _read_night(folder, day):
 
 def compare_nights(old_nights, new_nights):
     """Differences per night, over logs, codes, outputs and the files passed between programs."""
-    found, allowed = [], 0
+    found, allowed = [], Counter()
     for (day, old, old_files), (_, new, new_files) in zip(old_nights, new_nights):
         for program in JOBS:
             # The accounts file is updated twice a night; only its final state is kept on the new side.
             if program == "CBTRN02C":
                 old[program].files["ACCTFILE"] = new[program].files["ACCTFILE"] = b""
             unexplained, used = compare(program, old[program], new[program])
-            allowed += used
+            allowed.update((program, name) for name in used)
             found += [(str(day), program, *d) for d in unexplained]
         for name in ("accounts", "categorybalances", "combined", "bycard", "forreport"):
             if old_files[name] != new_files.get(name):

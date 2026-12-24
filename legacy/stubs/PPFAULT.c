@@ -19,6 +19,6 @@ int PPFAULT(const char *label, char *status) {
     snprintf(expected, sizeof expected, "%s %s", verb, dd);
     size_t n = strlen(expected);
     if (strncmp(label, expected, n) != 0 || label[n] != ' ') return 0;
-    if (++seen == occurrence && memcmp(status, "00", 2) == 0) memcpy(status, code, 2);
+    if (memcmp(status, "00", 2) == 0 && ++seen == occurrence) memcpy(status, code, 2);
     return 0;
 }
