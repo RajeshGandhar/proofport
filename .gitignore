@@ -1,0 +1,6 @@
+.toolchain/
+node_modules/
+build/
+work/
+__pycache__/
+*.pyc

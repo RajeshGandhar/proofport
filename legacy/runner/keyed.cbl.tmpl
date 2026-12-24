@@ -1,0 +1,37 @@
+      *> Loads and dumps one indexed-file shape. Filled in by harness/legacy.py.
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. @NAME@.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT KEYED-FILE ASSIGN TO DYNAMIC WS-NAME
+                  ORGANIZATION IS INDEXED
+                  ACCESS MODE IS DYNAMIC
+                  RECORD KEY IS KF-KEY
+@ALTERNATE@
+                  FILE STATUS IS WS-STATUS.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  KEYED-FILE.
+       01  KEYED-RECORD.
+@FIELDS@
+       WORKING-STORAGE SECTION.
+       01  WS-NAME    PIC X(16).
+       01  WS-STATUS  PIC XX.
+       LINKAGE SECTION.
+       01  LK-OP      PIC X.
+       01  LK-NAME    PIC X(16).
+       01  LK-STATUS  PIC XX.
+       01  LK-RECORD  PIC X(@LENGTH@).
+       PROCEDURE DIVISION USING LK-OP LK-NAME LK-STATUS LK-RECORD.
+           MOVE LK-NAME TO WS-NAME
+           EVALUATE LK-OP
+             WHEN 'O' OPEN OUTPUT KEYED-FILE
+             WHEN 'U' OPEN I-O KEYED-FILE
+             WHEN 'I' OPEN INPUT KEYED-FILE
+             WHEN 'W' WRITE KEYED-RECORD FROM LK-RECORD
+             WHEN 'R' READ KEYED-FILE NEXT INTO LK-RECORD
+             WHEN 'C' CLOSE KEYED-FILE
+           END-EVALUATE
+           MOVE WS-STATUS TO LK-STATUS
+           GOBACK.
