@@ -5,6 +5,7 @@ batch programs from [AWS CardDemo](https://github.com/aws-samples/aws-mainframe-
 to TypeScript and measures how much each kind of "the outputs match" evidence is really worth.
 
 <!-- headline -->
+**CardDemo's own sample data misses 12 of 30 planted translation mistakes. This evidence pack misses 0.**
 <!-- end -->
 
 ![Planted mistakes caught by each kind of evidence](docs/caught.svg)
@@ -13,7 +14,21 @@ Thirty typical translation mistakes were planted in the new code, one at a time:
 instead of cut, a limit off by one, an old defect quietly fixed. Each was then run against each kind of
 evidence separately. The full table is in [EVIDENCE.md](EVIDENCE.md).
 
+<!-- lessons -->
+- **Every branch covered is not enough.** The 83 cases that reach every reachable branch still miss 3 mistakes, such as a limit that is off by one cent.
+- **Generated cases were the strongest evidence:** 30 of 30. The best hidden mistake needed 356 cases.
+- **Thirty chained nights caught only 17**, fewer than one day of sample data (18), because the accounts that would show the others had expired. But the nights found the one real defect that ten thousand generated cases had missed while the new code was being written: a record added by one program was read in the wrong order by the next.
+<!-- end -->
+
 <!-- numbers -->
+| What was checked | Result |
+|---|---|
+| Generated cases compared byte for byte | 250,000 (50,000 per program) |
+| Unexplained differences | 0 |
+| Branch outcomes of the COBOL reached | 401 of 413 (97.1%) |
+| Chained nights with identical files | 30 of 30 |
+| Planted mistakes caught | 30 of 30 |
+| Longest function in the new code | 34 lines |
 <!-- end -->
 
 "Unexplained" matters: there are five [allowed differences](EVIDENCE.md#allowed-differences), each with
@@ -21,8 +36,8 @@ its own check.
 
 ## Quick start
 
-Windows, with Python 3.11 or later and Node 22.18 or later. No administrator rights, no Docker.
-Nothing is installed outside this folder.
+Windows, with Python and Node on the path (tested with Python 3.13 and Node 26). No administrator
+rights, no Docker. Nothing is installed outside this folder.
 
 ```
 py tools/demo.py
@@ -39,7 +54,7 @@ Everything else:
 
 | Command | What it does |
 |---|---|
-| `py verify.py` | Every acceptance check from a clean state. The large sweep takes most of an hour or more |
+| `py verify.py` | Every acceptance check from a clean state. Takes about an hour, most of it the large sweep |
 | `py verify.py --quick` | The same with a small sweep, in a few minutes |
 | `py -m reader build/legacy/clean/CBACT04C.cbl` | Record layouts, files and control flow of a COBOL program |
 | `node modern/src/cli.ts night FOLDER` | Runs the new nightly job on a folder of files |

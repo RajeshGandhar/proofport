@@ -6,7 +6,7 @@ PRIOR-ART.md. The new programs keep all of them except numbers 1 and 9, which th
 
 | # | Program | What happens | How to see it |
 |--:|---|---|---|
-| 1 | CBSTM03A | The transaction table holds 51 cards of 10 transactions and nothing checks that. An 11th transaction or 52nd card overwrites other data and the statements are wrong, with return code 0 | `harness/refusals.py`, `oversized_statements` |
+| 1 | CBSTM03A | The transaction table holds 51 cards of 10 transactions and nothing checks that. Three cards with 14 transactions each print 34 of 42 transactions, with return code 0. With 52 cards the program crashes | `harness/refusals.py`, `oversized_statements` |
 | 2 | CBACT04C | The last account in the file never gets its interest added or its cycle totals reset. The paragraph that would do it is in an `ELSE` that cannot be reached | Any run; `docs/programs/CBACT04C.md` |
 | 3 | CBACT01C | A cycle debit that is not zero is never written to the extract. The field repeats the previous account's value | Two accounts, the second with a debit |
 | 4 | CBTRN03C | The last transaction's amount is counted twice in the page and grand total, and the last card gets no card total | Any run |

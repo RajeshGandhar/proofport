@@ -90,13 +90,15 @@ def oversized_statements(count):
         cases.append(case)
         expected.append(cards > 51 or each > 10)
     old, new = _both("CBSTM03A", cases)
-    wrong, damaged = [], 0
+    wrong, damaged, old_codes = [], 0, {}
     for index, (too_big, a, b) in enumerate(zip(expected, old, new)):
         refused = b.return_code == REFUSED and b"JOB REFUSED: MORE THAN" in b.sysout
         damaged += too_big
+        if too_big:
+            old_codes[str(a.return_code)] = old_codes.get(str(a.return_code), 0) + 1
         if too_big != refused or (not too_big and compare("CBSTM03A", a, b)[0]):
             wrong.append((index, too_big, a.return_code, b.return_code))
-    return {"cases": count, "over_capacity": damaged, "wrong": wrong}
+    return {"cases": count, "over_capacity": damaged, "original_codes_over_capacity": old_codes, "wrong": wrong}
 
 
 def unchecked_failures():

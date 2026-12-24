@@ -8,7 +8,7 @@ NEVER_REACHED = {
     ("CBTRN02C", 203, "false"): LOOP_GUARD,
     ("CBTRN02C", 554, "invalid key"): "The same key was read a moment earlier and nothing deletes accounts.",
     ("CBACT04C", 189, "false"): LOOP_GUARD,
-    ("CBSTM03A", 271, "WHEN OTHER"): "WS-FL-DD only ever holds the four names that have a branch.",
+    ("CBSTM03A", 271, "WHEN OTHER"): "WS-FL-DD only ever holds the five names that have a branch.",
     ("CBSTM03A", 291, "false"): LOOP_GUARD,
     ("CBSTM03B", 118, "WHEN OTHER"): "CBSTM03A only passes the four names that have a branch.",
     ("CBSTM03B", 146, "false"): LAST_CODE,

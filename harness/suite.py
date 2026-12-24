@@ -14,7 +14,7 @@ ODD = 10
 CHUNK = 25
 FAULTY_STATUSES = ("30", "93", "10", "23")
 # The originals never look at the status after these operations, so a failure there goes
-# unnoticed. The new programs stop instead (allowed difference D-5); checks/refusals.py tests that.
+# unnoticed. The new programs stop instead (allowed difference D-5); harness/refusals.py tests that.
 UNCHECKED = {
     "CBTRN02C": ("READ XREFFILE", "READ ACCTFILE", "REWRITE ACCTFILE"),
     "CBACT04C": (), "CBACT01C": (),

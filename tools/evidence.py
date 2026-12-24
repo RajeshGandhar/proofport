@@ -101,7 +101,10 @@ def mistakes_section(data):
         "## Planted translation mistakes",
         f"{data['caught']} of {data['planted']} caught by at least one kind of evidence. The generated cases here are the first "
         f"{data['random_cases_per_program']:,} per program. \"First at case\" is the first generated case that showed the mistake.",
-        table(["#", "Mistake", "Sample data", "Suite", "Generated", "Nights", "First at case"], rows)])
+        table(["#", "Mistake", "Sample data", "Suite", "Generated", "Nights", "First at case"], rows),
+        "More nights are not automatically better evidence. The defects around the last account and the last transaction stay "
+        "hidden there because the last shipped account expired in 2023: nothing is posted to it in these nights, so its last "
+        "amount is always zero. The one shipped day is dated 2022 and does show them."])
 
 
 def trust_section(data):
@@ -136,7 +139,16 @@ def evidence_text(results):
 def readme_parts(results):
     mistakes, sweep, nights, branches = (results[n] for n in ("5-mistakes", "3-equivalence", "4-nights", "2-branches"))
     planted, by = mistakes["planted"], mistakes["caught_by"]
+    slowest = max(m["random_cases_needed"] or 0 for m in mistakes["mistakes"])
     return {
+        "lessons": "\n".join([
+            f"- **Every branch covered is not enough.** The {branches['suite_cases']} cases that reach every reachable branch still "
+            f"miss {planted - by['suite']} mistakes, such as a limit that is off by one cent.",
+            f"- **Generated cases were the strongest evidence:** {by['random']} of {planted}. The best hidden mistake needed "
+            f"{slowest:,} cases.",
+            f"- **Thirty chained nights caught only {by['nights']}**, fewer than one day of sample data ({by['shipped']}), because the "
+            "accounts that would show the others had expired. But the nights found a real defect in the new code that single-program "
+            "cases cannot show: a record added by one program was read in the wrong order by the next."]),
         "headline": f"**CardDemo's own sample data misses {planted - by['shipped']} of {planted} planted translation mistakes. "
                     f"This evidence pack misses {planted - mistakes['caught']}.**",
         "numbers": table(["What was checked", "Result"], [
