@@ -48,3 +48,5 @@
     3 was not run in full. Only the full run can pass check 3.
 17. **Mistakes are planted by text replacement in a copy of the source**, and planting fails if the
     text is not found exactly once. A mistake that silently changes nothing would count as missed.
+18. **INTERVIEW.md is not kept in this repository.** CLAUDE.md asks for it. It holds the owner's own
+    notes for explaining the project, and nothing the project needs, so it stays with the owner.
