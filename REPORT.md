@@ -49,8 +49,9 @@ branch coverage suite 27, generated cases 30, and thirty chained nights 17.
   that puts a folder in place of an input file does nothing on Linux, where a folder can be opened for reading.
   Both are fixed. The same session rewrote the Dockerfile, built the image and ran it with the network off: the
   quick checks pass. The full run was repeated on Linux outside Docker; see the README.
-- **CI was never run.** `.github/workflows/checks.yml` exists, but nothing was pushed. Its Linux job is new and
-  builds the same image.
+- **CI was never run while this was being built**, because nothing was pushed. It first ran on GitHub on
+  25 December 2026 and both jobs passed: the quick checks on Windows, and the Linux job, which builds the same
+  image and runs it with the network off. How its runs end now is on the repository's Actions page.
 - **"Bad data" is only partly inside the 50,000.** Overflow, all sign bytes, missing signs and empty files are.
   Bytes that are not digits are tested apart, because there the new programs refuse on purpose.
 - **Allowed differences are used often in one program.** About a third of the CBACT01C cases need D-3
