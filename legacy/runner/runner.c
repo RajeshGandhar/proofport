@@ -124,8 +124,26 @@ static void load_indexed(FileSpec *s, const char *data, uint32_t length) {
     indexed(s, 'C', record);
 }
 
+/* A dataset that cannot be opened. On Windows a directory in its place refuses every open. POSIX opens a
+ * directory for reading and fails only at the first read, so there a sequential input gets a file without
+ * any permission instead. Root can open that too, and the case would then test something else. */
+static void block_dataset(FileSpec *s) {
+#ifndef _WIN32
+    if (strcmp(s->organisation, "seq") == 0 && strcmp(s->direction, "in") == 0) {
+        int fd = open(s->dd, O_CREAT | O_TRUNC | O_WRONLY, 0);
+        if (fd < 0) die("cannot create", s->dd);
+        close(fd);
+        fd = open(s->dd, O_RDONLY);
+        if (fd < 0) return;
+        close(fd);
+        die("an unreadable file can still be read. Run the checks as an ordinary user, not as root:", s->dd);
+    }
+#endif
+    make_dir(s->dd);
+}
+
 static void create_input(FileSpec *s, int state, const char *data, uint32_t length) {
-    if (state == 2) { make_dir(s->dd); return; }
+    if (state == 2) { block_dataset(s); return; }
     if (state == 0) return;
     if (strcmp(s->organisation, "idx") == 0) { load_indexed(s, data, length); return; }
     write_all(s->dd, data, length);

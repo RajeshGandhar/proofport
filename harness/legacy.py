@@ -12,6 +12,8 @@ DLL, EXE = (".dll", ".exe") if os.name == "nt" else (".so", "")
 COBOL_FLAGS = ["-std=ibm", "-fsign=EBCDIC"]
 CRASHED = -1            # return code reported when the process died without an abend code
 ABEND_CODES = (998, 999)
+# Windows hands back the whole abend code as the exit status; POSIX keeps only its low eight bits.
+EXIT_STATUS = {code if os.name == "nt" else code & 0xFF: code for code in ABEND_CODES}
 
 
 def fingerprint():
@@ -183,6 +185,6 @@ def run(job, cases, clock, variant="clean"):
                 return _unpack(job, results_path.read_bytes())
             if done.returncode == 77:
                 raise RuntimeError(done.stderr.decode(errors="replace"))
-            code = done.returncode if done.returncode in ABEND_CODES else CRASHED
+            code = EXIT_STATUS.get(done.returncode, CRASHED)
             extra = ["resume", str(code)]
         raise RuntimeError("runner made no progress")
