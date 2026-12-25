@@ -158,7 +158,23 @@ def readme_parts(results):
             ("Chained nights with identical files", f"{nights['nights']} of {nights['nights']}" if not nights["difference_count"]
              else f"{nights['difference_count']} differences"),
             ("Planted mistakes caught", f"{mistakes['caught']} of {planted}"),
-            ("Longest function in the new code", f"{results['6-maintainability']['longest'][0]['lines']} lines")])}
+            ("Longest function in the new code", f"{results['6-maintainability']['longest'][0]['lines']} lines")]),
+        "second_machine": second_machine()}
+
+
+def second_machine():
+    """One paragraph from results/second-machine.json, the record of a full run on another system."""
+    try:
+        m = load("second-machine")
+    except OSError:
+        return "The full run has not been repeated on a second system."
+    same = m["files_compared"] - len(m["files_different"])
+    text = (f"A reviewing session repeated the full run on {m['system']} ({m['compiler']}, Python "
+            f"{m['python'].rsplit('.', 1)[0]}, Node {m['node'].lstrip('v').split('.')[0]}): {same} of {m['files_compared']} "
+            "files that `verify.py` writes, this page included, came out identical byte for byte to the ones from Windows.")
+    if m["files_different"]:
+        text += " Different: " + ", ".join(f"`{n}`" for n in m["files_different"]) + "."
+    return text
 
 
 def fill_readme(results):

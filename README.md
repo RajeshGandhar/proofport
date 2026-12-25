@@ -59,7 +59,21 @@ Everything else:
 | `py -m reader build/legacy/clean/CBACT04C.cbl` | Record layouts, files and control flow of a COBOL program |
 | `node modern/src/cli.ts night FOLDER` | Runs the new nightly job on a folder of files |
 
-On Linux, `docker/Dockerfile` should do the same job, but it has **not been built or run**.
+On Linux or macOS, with Docker:
+
+```
+docker build -t proofport -f docker/Dockerfile .
+docker run --rm --network none proofport
+```
+
+The image builds GnuCOBOL 3.2 from its source archive and runs the quick checks as an ordinary user. A reviewing
+session built it and ran it on 2026-12-25, and the quick checks passed. Without Docker, a Linux system with
+GnuCOBOL 3.2, gcc, Python 3.12 and Node 22.18 or newer runs `python3 verify.py` directly. Do not run it as root:
+one check plants a file that nobody may read, and root can read anything.
+
+<!-- second_machine -->
+The full run has not been repeated on a second system.
+<!-- end -->
 
 ## How it works
 

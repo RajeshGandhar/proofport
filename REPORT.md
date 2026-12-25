@@ -42,9 +42,15 @@ branch coverage suite 27, generated cases 30, and thirty chained nights 17.
 
 ## What was not done, or only partly
 
-- **Docker.** The brief asks for GnuCOBOL in Docker. This machine has no Docker and no rights to install it.
-  GnuCOBOL ran natively from pinned packages. `docker/Dockerfile` was never built.
-- **CI was never run.** `.github/workflows/checks.yml` exists, but nothing was pushed.
+- **Docker came late.** The brief asks for GnuCOBOL in Docker. The machine this was built on has no Docker, so
+  GnuCOBOL ran natively from pinned packages and the first `docker/Dockerfile` was written blind. A reviewing
+  session on Linux found that the original code could not pass there at all: Linux keeps only the low eight bits
+  of an exit status, so abend codes 999 and 998 arrived as 231 and 230 and were scored as crashes, and the test
+  that puts a folder in place of an input file does nothing on Linux, where a folder can be opened for reading.
+  Both are fixed. The same session rewrote the Dockerfile, built the image and ran it with the network off: the
+  quick checks pass. The full run was repeated on Linux outside Docker; see the README.
+- **CI was never run.** `.github/workflows/checks.yml` exists, but nothing was pushed. Its Linux job is new and
+  builds the same image.
 - **"Bad data" is only partly inside the 50,000.** Overflow, all sign bytes, missing signs and empty files are.
   Bytes that are not digits are tested apart, because there the new programs refuse on purpose.
 - **Allowed differences are used often in one program.** About a third of the CBACT01C cases need D-3

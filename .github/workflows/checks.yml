@@ -26,3 +26,11 @@ jobs:
         working-directory: modern
       - run: python -m unittest discover -s tests
       - run: python verify.py --quick
+  linux:
+    # GnuCOBOL 3.2 built from source inside the image; the quick checks run as an ordinary user with the network off.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t proofport -f docker/Dockerfile .
+      - run: docker run --rm --network none proofport

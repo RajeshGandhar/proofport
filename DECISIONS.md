@@ -3,8 +3,10 @@
 1. **GnuCOBOL runs natively here, not in Docker.** The brief asks for Docker. This machine
    has no Docker, no WSL and no administrator rights to add them. The same compiler
    version (3.2.0) comes from the MSYS2 package archive, pinned by SHA-256 in
-   `toolchain.lock.json` and unpacked into `.toolchain/`. `docker/Dockerfile` is provided
-   for Linux but was **not run**; treat it as untested.
+   `toolchain.lock.json` and unpacked into `.toolchain/`. `docker/Dockerfile` was first
+   written without being run. A later review on Linux rewrote it, built it and ran it; it
+   builds GnuCOBOL 3.2 from the source archive, pinned by SHA-256, because Linux
+   distributions package different versions.
 2. **TypeScript, not Java.** Node is installed and runs TypeScript directly; Java is not.
    The new code has no runtime dependencies.
 3. **Five programs, not four.** CBTRN02C, CBACT04C, CBSTM03A (with its helper CBSTM03B),
