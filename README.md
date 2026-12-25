@@ -34,6 +34,26 @@ evidence separately. The full table is in [EVIDENCE.md](EVIDENCE.md).
 "Unexplained" matters: there are five [allowed differences](EVIDENCE.md#allowed-differences), each with
 its own check.
 
+## In plain words
+
+**What it does.** ProofPort is a worked example of a migration. Five old COBOL programs that do the nightly work of a sample credit card system were rewritten in TypeScript, and the old and the new are run side by side on the same files. Mistakes are then planted in the new code to find out which tests would have noticed them.
+
+**Who it is for**
+
+- Teams moving old COBOL or batch systems to a modern language.
+- Managers and auditors who must decide whether "the outputs match" is enough to sign off.
+- Developers who want a worked example of testing a rewrite against the original.
+
+**Why it is useful.** Matching outputs on sample data feels safe, but it can hide real mistakes. This project measures how much each kind of test catches, so a team can choose evidence that is worth the effort.
+
+**How to use it**
+
+1. **Run one night:** on Windows, `py tools/demo.py` downloads a COBOL compiler, compiles the old programs, runs both systems and compares every file.
+2. **Break it on purpose:** add `--mistake 11` and see how the difference is reported.
+3. **Read the evidence:** [EVIDENCE.md](EVIDENCE.md) shows which kind of test caught which mistake, and [modern/GUIDE.md](modern/GUIDE.md) is a one-page tour of the new code.
+
+The method is under [How it works](#how-it-works).
+
 ## Quick start
 
 Windows, with Python and Node on the path (tested with Python 3.13 and Node 26). No administrator
