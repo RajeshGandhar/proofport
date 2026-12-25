@@ -1,0 +1,10 @@
+{
+  "commit": "fecbfe12f62bacc538f777f402a582e0f8e19571",
+  "compiler": "cobc (GnuCOBOL) 3.2.0",
+  "files_compared": 17,
+  "files_different": [],
+  "node": "v22.24.0",
+  "python": "3.13.18",
+  "ran_as_root": false,
+  "system": "Linux"
+}

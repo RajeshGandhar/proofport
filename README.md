@@ -72,7 +72,7 @@ GnuCOBOL 3.2, gcc, Python 3.12 and Node 22.18 or newer runs `python3 verify.py` 
 one check plants a file that nobody may read, and root can read anything.
 
 <!-- second_machine -->
-The full run has not been repeated on a second system.
+A reviewing session repeated the full run on Linux (cobc (GnuCOBOL) 3.2.0, Python 3.13, Node 22): 17 of 17 files that `verify.py` writes, this page included, came out identical byte for byte to the ones from Windows.
 <!-- end -->
 
 ## How it works
